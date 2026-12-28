@@ -1,4 +1,5 @@
 """Mission Control: a made-up spacecraft dashboard. Run: streamlit run app.py"""
+import altair as alt
 import streamlit as st
 
 from mission.data import load_telemetry
@@ -29,7 +30,26 @@ for col, (label, key, unit) in zip(
     col.metric(label, f"{today[key]}{unit}", delta)
 
 st.subheader("Telemetry so far")
-st.line_chart(mission_df[mission_df["day"] <= day].set_index("day")[["fuel_pct", "oxygen_pct", "power_kw"]])
+
+
+def telemetry_chart(columns, title, y_title):
+    """Line chart over the whole mission; days after the selected day stay empty."""
+    shown = mission_df[mission_df["day"] <= day]
+    long = shown.melt("day", columns, var_name="reading", value_name="value")
+    return (
+        alt.Chart(long, title=title)
+        .mark_line(point=True)
+        .encode(
+            x=alt.X("day:Q", scale=alt.Scale(domain=[1, int(mission_df["day"].max())]), title="Mission day"),
+            y=alt.Y("value:Q", title=y_title),
+            color="reading:N",
+        )
+    )
+
+
+left, right = st.columns(2)
+left.altair_chart(telemetry_chart(["fuel_pct", "oxygen_pct"], "Fuel and oxygen", "%"), width="stretch")
+right.altair_chart(telemetry_chart(["power_kw"], "Power", "kW"), width="stretch")
 
 if st.button("Run systems check"):
     if today["status"] == "OK":
