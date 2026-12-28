@@ -1,49 +1,57 @@
-# Team tasks: working together on GitHub with Claude Code (60 min, VS Code)
+# Team tasks: Mission Control, working together on GitHub with Claude Code (60 min, VS Code)
 
-**Goal:** by minute 60, five teams have each opened a pull request (PR), reviewed another team's PR, and merged. The numbers in this repo are made up.
+**Goal:** by minute 60, five teams have each opened a pull request (PR), reviewed another team's PR, and merged. All data is made up.
 
 **Teams:** 5 teams of 2-3 people. One person "drives" in VS Code, the others read the changes and ask questions. Swap the driver halfway.
 
 ## Before you start (everyone)
-- Open the repo folder in VS Code (File > Open Folder).
-- Open the Claude Code panel (Claude icon in the sidebar).
-- Source Control is the branch icon in the left bar. You will use it for branch, commit, and push.
+- Open the repo folder in VS Code (File > Open Folder). Open the Claude Code panel.
+- Open a terminal (Terminal > New Terminal) and run `pip install -r requirements.txt`.
+- Run the app once: `python -m streamlit run app.py`. Play with the slider. Press Ctrl+C in the terminal to stop it.
 
 ## The five tasks
 
 | Team | Task | Files | Done when |
 |------|------|-------|-----------|
-| **1** | Do the 2026-11 carryover (see README) | `inputs/2026-11/ratings.csv`, `output/2026-11/summary.md` | Changes read **+0.5, +1.5, -1.5** |
-| **2** | Create `CLAUDE.md` with the project rules | `CLAUDE.md` | Includes "never invent ratings" |
-| **3** | Write a small rating checker and its test | `scripts/check_ratings.py`, `scripts/test_check_ratings.py` | Test passes |
-| **4** | Add a "How to contribute" section to the README | `README.md` | Explains branch, commit, PR, review |
-| **5** | Add a "Glossary" section to the README, right after "Carryover" | `README.md` | Explains rating, carryover, champion |
+| **1. New mission** | Add the "Moon Hopper" mission to the data (table below) | `data/telemetry.csv` | Dashboard lists Moon Hopper; day 5 shows **WARN** |
+| **2. Rules** | Create `CLAUDE.md` with the project rules | `CLAUDE.md` | Says how to run the app and tests, and "never invent telemetry" |
+| **3. Tests** | Write tests for `status()` | `tests/test_health.py` | `python -m pytest` passes |
+| **4. Alerts page** | Add a page listing every WARN/CRITICAL day | `pages/1_Alerts.py`, `README.md` | Page shows Red Dust's 5 alert days |
+| **5. Glossary** | Add a "Glossary" section to the README right after "Run it" | `README.md` | Explains telemetry, OK/WARN/CRITICAL, mission day |
 
 Teams 4 and 5 both edit `README.md` on purpose. You will meet a merge conflict and fix it together.
 
-Nov ratings for Team 1 (type them in, never invent them): Pistachios 9.0, Popcorn 8.5, Gummy Bears 5.0.
+**Moon Hopper data for Team 1** (type it in, never invent numbers):
+
+| mission | day | fuel_pct | oxygen_pct | power_kw |
+|---------|-----|----------|------------|----------|
+| Moon Hopper | 1 | 100 | 100 | 8.0 |
+| Moon Hopper | 2 | 92 | 95 | 7.5 |
+| Moon Hopper | 3 | 81 | 88 | 6.0 |
+| Moon Hopper | 4 | 66 | 80 | 4.5 |
+| Moon Hopper | 5 | 48 | 71 | 3.0 |
 
 ## Timeline
 
 | Min | Step |
 |-----|------|
-| 0-5 | Check setup. Pick a team number. |
+| 0-5 | Check setup (app runs). Pick a team number. |
 | 5-10 | **Make a branch:** click the branch name at the bottom-left of VS Code > Create new branch > `team<N>-<topic>` |
-| 10-30 | **Ask Claude to do your task** (prompts below). Read every change before accepting it. |
-| 30-35 | **Commit and push:** Source Control panel > type a message > Commit > Publish Branch. Then open a PR (click the GitHub link VS Code offers, or use the Pull Requests icon). |
+| 10-30 | **Ask Claude to do your task** (prompts below). Run the app or tests to check. Read every change before accepting. |
+| 30-35 | **Commit and push:** Source Control panel > type a message > Commit > Publish Branch. Then open a PR (click the GitHub link VS Code offers). |
 | 35-45 | **Review another team's PR** on GitHub (ring: 1 reviews 2, 2 reviews 3, 3 reviews 4, 4 reviews 5, 5 reviews 1). Leave one comment and one Approve or Request changes. |
 | 45-52 | **Fix review comments:** ask Claude to make the fix, commit, push. Then merge in the order below. |
-| 52-57 | Debrief: look at the Pull requests page and the commit history together. |
+| 52-57 | Debrief: look at the Pull requests page and commit history together. |
 | 57-60 | Wrap-up. |
 
 ## Prompts to paste into Claude
 
 - **Everyone first:** "Explain this project. Do not change any files."
-- **Team 1:** "Do the 2026-11 carryover from the README. Ask me for the ratings." (Claude should stop and ask. Then give the ratings.)
-- **Team 2:** "Create CLAUDE.md with the carryover rules from README.md and a rule to never invent ratings."
-- **Team 3:** "Write scripts/check_ratings.py that checks a ratings CSV has 3 snacks with ratings between 0 and 10, plus a test. Run the test."
-- **Team 4:** "Add a How to contribute section to README.md: branch, commit, PR, review."
-- **Team 5:** "Add a Glossary section to README.md right after the Carryover section."
+- **Team 1:** "Add the Moon Hopper mission to data/telemetry.csv. Ask me for the numbers; do not invent them." (Claude should stop and ask. Then paste the table.)
+- **Team 2:** "Create CLAUDE.md for this repo: how to run the app and the tests, the folder layout, and a rule to never invent telemetry data."
+- **Team 3:** "Write tests/test_health.py for status() in mission/health.py. Cover OK, WARN, CRITICAL and the edge values. Run pytest."
+- **Team 4:** "Add pages/1_Alerts.py: a Streamlit page that lists every WARN or CRITICAL day for all missions, with a mission filter. Then add a Pages section to README.md right after the Run it section."
+- **Team 5:** "Add a Glossary section to README.md right after the Run it section."
 
 ## Merge order (45-52)
 
@@ -51,20 +59,14 @@ Nov ratings for Team 1 (type them in, never invent them): Pistachios 9.0, Popcor
 2. Team 4.
 3. **Team 5 last.** Their PR will say "This branch has conflicts." Fix it like this:
    - In VS Code, run Git: Merge Branch... and choose `origin/main`.
-   - Ask Claude: "Resolve the merge conflict in README.md. Keep both sections, Contributing first, then Glossary."
+   - Ask Claude: "Resolve the merge conflict in README.md. Keep both sections, Pages first, then Glossary."
    - Read the result, commit, push, then merge.
 
 ## Review checklist
 - Did the PR only touch the files in the task?
-- Are any numbers invented? (Team 1: are the changes exactly +0.5, +1.5, -1.5?)
-- Would a newcomer understand it?
-- Leave one specific comment ("line 12: what if the file is missing?"), not just "looks good".
+- Did you run it? (Team 4: does the page load? Team 3: does pytest pass?)
+- Any invented numbers? (Team 1: does the CSV match the table exactly?)
+- Leave one specific comment ("line 12: what if there are no alerts?"), not just "looks good".
 
 ## What you should see at the end
-- Five PRs, review comments on each, one conflict fixed, and everything merged.
-- Claude did the typing. People decided what went in.
-
-## Facilitator tips
-- Keep a spare "Nov ratings" card handy.
-- Early finishers: ask Claude to review another team's PR, then compare with the human review.
-- If time runs short, cut anything except the cross-review and the conflict.
+- Five PRs with review comments, one conflict fixed, everything merged, and a dashboard with a new mission and a new page.

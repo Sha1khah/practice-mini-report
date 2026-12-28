@@ -1,20 +1,26 @@
-# Snack Wars
+# Mission Control
 
-A tiny practice project: every month the office rates its favourite snacks, and we publish a leaderboard. All ratings are made up. Nothing here is real data.
+An interactive space-mission dashboard built with Python and [Streamlit](https://streamlit.io). Pick a mission, scrub through the days, and watch fuel, oxygen and power. All data is made up.
 
-## How a month works
+## Run it
 
-- `inputs/<YYYY-MM>/ratings.csv` holds that month's average rating (out of 10) for each snack.
-- `output/<YYYY-MM>/summary.md` is the leaderboard for that month, with the change versus last month and the month's champion (highest rating).
+```bash
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-## Carryover (moving to the next month)
+A browser tab opens. If Streamlit asks for an email on first run, press Enter to skip.
 
-1. Create `inputs/<next-month>/` and copy last month's `ratings.csv` into it.
-2. A person types the new month's ratings into the copied file. Never invent ratings.
-3. Write `output/<next-month>/summary.md` in the same format as last month's. For each snack, the change is the new rating minus last month's rating (for example `+1.5` or `-1.5`). Name the champion at the bottom.
+## How it works
+
+- `data/telemetry.csv`: one row per mission per day (fuel %, oxygen %, power kW).
+- `mission/health.py`: decides if a day is `OK`, `WARN` or `CRITICAL`.
+- `mission/data.py`: loads the CSV and adds the status column.
+- `app.py`: the dashboard (sidebar controls, metrics, chart, systems-check button).
+- `pages/`: any `.py` file added here becomes a new page in the sidebar.
 
 ## Training
 
+- `training/TEAM_TASKS.md`: the five team tasks (start here).
+- `training/HANDOUT.md`: participant checklist and cheat sheet.
 - `training/FACILITATOR.md`: the 60-minute session plan.
-- `training/HANDOUT.md`: the participant checklist and cheat sheet.
-- `training/TEAM_TASKS.md`: the five team tasks for working together on GitHub.

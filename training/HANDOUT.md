@@ -1,49 +1,29 @@
-# Handout: Claude Code + Git + GitHub (60 min)
+# Handout: Mission Control + Claude Code + GitHub (60 min)
 
-Practice project: **Snack Wars** in the `practice-mini-report` repo (all ratings are made up). Your goal: finish the **2026-11 carryover** and open a PR.
-
-## Nov 2026 ratings (type these in, never invent them)
-| Snack | Rating (out of 10) |
-|-------|--------------------|
-| Pistachios | 9.0 |
-| Popcorn | 8.5 |
-| Gummy Bears | 5.0 |
+Project: **Mission Control**, a Streamlit dashboard (all data made up). Your team task is in `training/TEAM_TASKS.md`.
 
 ## Your checklist
-- [ ] Clone the repo, `cd` into it
-- [ ] `git switch -c <yourname>/nov-2026`
-- [ ] Start `claude`; ask it to explain the project (no changes)
-- [ ] Create `CLAUDE.md` with the carryover rules, including **never invent ratings**
-- [ ] Ask for the carryover **without** ratings: Claude should stop and ask
-- [ ] Give the ratings; let Claude finish
-- [ ] `git diff`: do the changes read **+0.5, +1.5, -1.5**?
-- [ ] Commit, push, open a PR
-- [ ] Review your partner's PR: leave one inline comment
-- [ ] Answer the comment on yours
+- [ ] Clone the repo, open the folder in VS Code
+- [ ] `pip install -r requirements.txt`, then `python -m streamlit run app.py`
+- [ ] Create a branch: `team<N>-<topic>`
+- [ ] Ask Claude to explain the project (no changes)
+- [ ] Ask Claude to do your task; read every change
+- [ ] Run the app or `python -m pytest` to check it works
+- [ ] Commit, publish the branch, open a PR
+- [ ] Review the PR of the team after you in the ring: one inline comment
+- [ ] Answer the comment on yours, then merge in the agreed order
 
 ## Cheat sheet
-**Git**
-| Command | What it does |
+| Action | How in VS Code |
 |---|---|
-| `git status` | What changed? Run it often |
-| `git diff` | Show unsaved changes |
-| `git switch -c name` | New branch |
-| `git add -A` | Stage everything |
-| `git commit -m "msg"` | Save a snapshot (local) |
-| `git push -u origin name` | Send branch to GitHub |
-| `git log --oneline` | History |
-| `git restore file` | Discard uncommitted edits to a file |
-
-**Claude Code**
-| Action | How |
-|---|---|
-| Start | `claude` in the project folder |
-| Plan before editing | Shift+Tab to Plan mode |
-| Fresh context | `/clear` |
-| Stop it | Esc |
-| Shared rules | Put them in `CLAUDE.md` |
+| New branch | Click branch name (bottom-left) > Create new branch |
+| See changes | Source Control icon (left bar), click a file |
+| Commit | Type a message, click Commit |
+| Push | Publish Branch / Sync Changes |
+| Stop the app | Ctrl+C in the terminal |
+| Undo an uncommitted edit | Source Control > right-click the file > Discard Changes |
 
 **Prompt pattern:** *context + task + constraint + how to check.*
-Example: "Do the 2026-11 carryover using these ratings: ... Don't change other months. Show me the diff when done."
+Example: "Add a page to pages/ that lists alert days. Don't change app.py. Run the app to check it loads."
 
-**GitHub PR etiquette:** one purpose per PR, say *what* and *why*, review the *Files changed* tab, never merge your own unreviewed work.
+**PR etiquette:** one purpose per PR, say *what* and *why*, read the *Files changed* tab, never merge unreviewed work.
