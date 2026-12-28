@@ -1,7 +1,9 @@
-# Mini report 2026-10 (USD/bbl)
+# Snack Wars 2026-10 (average rating out of 10)
 
-| Product | Price | Change |
-|---------|-------|--------|
-| Crude A | 82.5  | n/a    |
-| Crude B | 79.0  | n/a    |
-| Crude C | 75.5  | n/a    |
+| Snack       | Rating | Change |
+|-------------|--------|--------|
+| Pistachios  | 8.5    | n/a    |
+| Popcorn     | 7.0    | n/a    |
+| Gummy Bears | 6.5    | n/a    |
+
+Champion this month: Pistachios

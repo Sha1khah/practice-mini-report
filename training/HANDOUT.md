@@ -1,22 +1,22 @@
 # Handout: Claude Code + Git + GitHub (60 min)
 
-Practice project: `practice-mini-report` (all numbers are made up). Your goal: finish the **2026-11 carryover** and open a PR.
+Practice project: **Snack Wars** in the `practice-mini-report` repo (all ratings are made up). Your goal: finish the **2026-11 carryover** and open a PR.
 
-## Nov 2026 prices (type these in, never invent them)
-| Product | Price (USD/bbl) |
-|---------|-----------------|
-| Crude A | 84.0 |
-| Crude B | 80.5 |
-| Crude C | 74.0 |
+## Nov 2026 ratings (type these in, never invent them)
+| Snack | Rating (out of 10) |
+|-------|--------------------|
+| Pistachios | 9.0 |
+| Popcorn | 8.5 |
+| Gummy Bears | 5.0 |
 
 ## Your checklist
 - [ ] Clone the repo, `cd` into it
 - [ ] `git switch -c <yourname>/nov-2026`
 - [ ] Start `claude`; ask it to explain the project (no changes)
-- [ ] Create `CLAUDE.md` with the carryover rules, including **never invent prices**
-- [ ] Ask for the carryover **without** prices: Claude should stop and ask
-- [ ] Give the prices; let Claude finish
-- [ ] `git diff`: do the changes read **+1.5, +1.5, -1.5**?
+- [ ] Create `CLAUDE.md` with the carryover rules, including **never invent ratings**
+- [ ] Ask for the carryover **without** ratings: Claude should stop and ask
+- [ ] Give the ratings; let Claude finish
+- [ ] `git diff`: do the changes read **+0.5, +1.5, -1.5**?
 - [ ] Commit, push, open a PR
 - [ ] Review your partner's PR: leave one inline comment
 - [ ] Answer the comment on yours
@@ -44,6 +44,6 @@ Practice project: `practice-mini-report` (all numbers are made up). Your goal: f
 | Shared rules | Put them in `CLAUDE.md` |
 
 **Prompt pattern:** *context + task + constraint + how to check.*
-Example: "Do the 2026-11 carryover using these prices: ... Don't change other months. Show me the diff when done."
+Example: "Do the 2026-11 carryover using these ratings: ... Don't change other months. Show me the diff when done."
 
 **GitHub PR etiquette:** one purpose per PR, say *what* and *why*, review the *Files changed* tab, never merge your own unreviewed work.

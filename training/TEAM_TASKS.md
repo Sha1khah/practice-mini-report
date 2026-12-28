@@ -13,15 +13,15 @@
 
 | Team | Task | Files | Done when |
 |------|------|-------|-----------|
-| **1** | Do the 2026-11 carryover (see README) | `inputs/2026-11/prices.csv`, `output/2026-11/summary.md` | Changes read **+1.5, +1.5, -1.5** |
-| **2** | Create `CLAUDE.md` with the project rules | `CLAUDE.md` | Includes "never invent prices" |
-| **3** | Write a small price checker and its test | `scripts/check_prices.py`, `scripts/test_check_prices.py` | Test passes |
+| **1** | Do the 2026-11 carryover (see README) | `inputs/2026-11/ratings.csv`, `output/2026-11/summary.md` | Changes read **+0.5, +1.5, -1.5** |
+| **2** | Create `CLAUDE.md` with the project rules | `CLAUDE.md` | Includes "never invent ratings" |
+| **3** | Write a small rating checker and its test | `scripts/check_ratings.py`, `scripts/test_check_ratings.py` | Test passes |
 | **4** | Add a "How to contribute" section to the README | `README.md` | Explains branch, commit, PR, review |
-| **5** | Add a "Glossary" section to the README, right after "Carryover" | `README.md` | Explains USD/bbl, carryover, change |
+| **5** | Add a "Glossary" section to the README, right after "Carryover" | `README.md` | Explains rating, carryover, champion |
 
 Teams 4 and 5 both edit `README.md` on purpose. You will meet a merge conflict and fix it together.
 
-Nov prices for Team 1 (type them in, never invent them): Crude A 84.0, Crude B 80.5, Crude C 74.0.
+Nov ratings for Team 1 (type them in, never invent them): Pistachios 9.0, Popcorn 8.5, Gummy Bears 5.0.
 
 ## Timeline
 
@@ -39,9 +39,9 @@ Nov prices for Team 1 (type them in, never invent them): Crude A 84.0, Crude B 8
 ## Prompts to paste into Claude
 
 - **Everyone first:** "Explain this project. Do not change any files."
-- **Team 1:** "Do the 2026-11 carryover from the README. Ask me for the prices." (Claude should stop and ask. Then give the prices.)
-- **Team 2:** "Create CLAUDE.md with the carryover rules from README.md and a rule to never invent prices."
-- **Team 3:** "Write scripts/check_prices.py that checks a prices CSV has 3 products with positive numbers, plus a test. Run the test."
+- **Team 1:** "Do the 2026-11 carryover from the README. Ask me for the ratings." (Claude should stop and ask. Then give the ratings.)
+- **Team 2:** "Create CLAUDE.md with the carryover rules from README.md and a rule to never invent ratings."
+- **Team 3:** "Write scripts/check_ratings.py that checks a ratings CSV has 3 snacks with ratings between 0 and 10, plus a test. Run the test."
 - **Team 4:** "Add a How to contribute section to README.md: branch, commit, PR, review."
 - **Team 5:** "Add a Glossary section to README.md right after the Carryover section."
 
@@ -56,7 +56,7 @@ Nov prices for Team 1 (type them in, never invent them): Crude A 84.0, Crude B 8
 
 ## Review checklist
 - Did the PR only touch the files in the task?
-- Are any numbers invented? (Team 1: are the changes exactly +1.5, +1.5, -1.5?)
+- Are any numbers invented? (Team 1: are the changes exactly +0.5, +1.5, -1.5?)
 - Would a newcomer understand it?
 - Leave one specific comment ("line 12: what if the file is missing?"), not just "looks good".
 
@@ -65,6 +65,6 @@ Nov prices for Team 1 (type them in, never invent them): Crude A 84.0, Crude B 8
 - Claude did the typing. People decided what went in.
 
 ## Facilitator tips
-- Keep a spare "Nov prices" card handy.
+- Keep a spare "Nov ratings" card handy.
 - Early finishers: ask Claude to review another team's PR, then compare with the human review.
 - If time runs short, cut anything except the cross-review and the conflict.

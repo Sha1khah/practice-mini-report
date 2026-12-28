@@ -1,14 +1,14 @@
 # Claude Code + Git + GitHub: 60-minute hands-on session
 
 **Audience:** teammates new to Git/GitHub/Claude Code. **Format:** everyone follows along on their own laptop.
-**Practice project:** this repo (`practice-mini-report`, made-up numbers). Exercise: do the 2026-11 carryover.
+**Practice project:** this repo (`practice-mini-report`, the Snack Wars project, made-up ratings). Exercise: do the 2026-11 carryover.
 
 ## Before the session (facilitator, ~15 min)
 - [ ] Everyone has: `git`, `claude` (Claude Code), a GitHub account with access to this repo. Ask them to run `git --version` and `claude --version` the day before.
 - [ ] Have them run `gh auth login` (or have a browser ready for HTTPS credentials) in advance. Auth problems eat session time.
 - [ ] Decide pairs (for the review step). Odd number? One group of three.
 - [ ] Do not let anyone merge to `main` during the session. Branch protection on `main` (require PR) is ideal.
-- [ ] Print or share `HANDOUT.md`. Keep a spare "Nov prices" card for anyone who loses it.
+- [ ] Print or share `HANDOUT.md`. Keep a spare "Nov ratings" card for anyone who loses it.
 
 ## Agenda
 
@@ -70,15 +70,15 @@ Teaching point: Claude reads the files; it answers from the README and CSV, not 
 
 ### Step 2, CLAUDE.md (4 min)
 Prompt: `Create a CLAUDE.md for this repo with the rules for the monthly carryover. Keep it under 15 lines.`
-Teaching point: CLAUDE.md is a file Claude re-reads every session. Rules written here (especially **"never invent prices; ask a person"**) apply to everyone on the team. Have them read the result and edit by hand if it dropped the prices rule.
+Teaching point: CLAUDE.md is a file Claude re-reads every session. Rules written here (especially **"never invent ratings; ask a person"**) apply to everyone on the team. Have them read the result and edit by hand if it dropped the ratings rule.
 
 ### Step 3, The guardrail test (3 min) **<- the most important minute**
-Prompt: `Do the carryover for 2026-11.`  (deliberately **no prices given**)
-Expected: Claude copies last month's file and **stops to ask for the new prices** instead of inventing them. If anyone's Claude invents numbers, that is a great teaching moment: the CLAUDE.md rule was missing or vague. Fix the rule, retry.
+Prompt: `Do the carryover for 2026-11.`  (deliberately **no ratings given**)
+Expected: Claude copies last month's file and **stops to ask for the new ratings** instead of inventing them. If anyone's Claude invents numbers, that is a great teaching moment: the CLAUDE.md rule was missing or vague. Fix the rule, retry.
 
 ### Step 4, Do the real task (6 min)
-Give the Nov prices from the handout (Crude A 84.0, Crude B 80.5, Crude C 74.0). Prompt:
-`The 2026-11 prices are Crude A 84.0, Crude B 80.5, Crude C 74.0. Finish the carryover.`
+Give the Nov ratings from the handout (Pistachios 9.0, Popcorn 8.5, Gummy Bears 5.0). Prompt:
+`The 2026-11 ratings are Pistachios 9.0, Popcorn 8.5, Gummy Bears 5.0. Finish the carryover.`
 Teaching points while they wait:
 - Claude asks permission before editing. **Read the permission prompt**, don't spam "yes".
 - Try **Plan mode** (Shift+Tab) once on a second prompt to see the plan before any edits.
@@ -88,7 +88,7 @@ Teaching points while they wait:
 git status
 git diff
 ```
-Verify by hand: changes should be **+1.5, +1.5, -1.5**. Rule: *never trust, always diff.* Ask: "What would we have missed without reading the diff?"
+Verify by hand: changes should be **+0.5, +1.5, -1.5**. Rule: *never trust, always diff.* Ask: "What would we have missed without reading the diff?"
 
 **Stretch (only if ahead):** `/clear`, then ask Claude `What changed on this branch vs main?`
 
@@ -134,5 +134,5 @@ Quick demo (2 min): ask Claude something destructive-ish (`Delete the output fol
 | Lost in a mess | `git status`, then ask a neighbour; worst case re-clone |
 
 ## Answer key (2026-11)
-`inputs/2026-11/prices.csv`: Crude A 84.0, Crude B 80.5, Crude C 74.0
-`output/2026-11/summary.md`: changes **+1.5, +1.5, -1.5**, same table format as 2026-10.
+`inputs/2026-11/ratings.csv`: Pistachios 9.0, Popcorn 8.5, Gummy Bears 5.0
+`output/2026-11/summary.md`: changes **+0.5, +1.5, -1.5**, same table format as 2026-10.
