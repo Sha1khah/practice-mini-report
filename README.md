@@ -21,6 +21,8 @@ A browser tab opens. If Streamlit asks for an email on first run, press Enter to
 
 ## Training
 
-- `training/TEAM_TASKS.md`: the five team tasks (start here).
+- `training/tasks/`: one task file per person for the 30-minute session (start here).
+- `training/Mission-Control-30min.pptx`: the 30-minute session slides.
+- `training/TEAM_TASKS.md`: the five team tasks for the 60-minute session.
 - `training/HANDOUT.md`: participant checklist and cheat sheet.
 - `training/FACILITATOR.md`: the 60-minute session plan.
